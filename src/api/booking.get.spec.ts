@@ -8,10 +8,11 @@ test.describe('restful broker tests', () =>
         const response = await (authResponse).json();
         const token = response.token;
         const bookingResponse = await request.get('/booking', {headers: {Accept: '${token}'}});
+        const bookings = bookingResponse.json();
         expect(bookingResponse.status).toBe(200);
-        await expect(bookingResponse).toBe(OK);
-        await expect(response.length).toBeGreaterThan(0);
-        await expect(authResponse).toBeInstanceOf(Array);
+        await expect(bookingResponse).toBe('OK');
+        await expect(bookings).toBeGreaterThan(0);
+        await expect(bookings).toBeInstanceOf(Array);
         console.log(response[0]);
     })
     });
