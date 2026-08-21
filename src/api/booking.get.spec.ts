@@ -8,5 +8,8 @@ test.describe('restful broker tests', () =>
         const token = (await (await authResponse).body()).token;
         const bookingResponse = request.get('/booking', {headers: {AuthenticationToken: $'{token}'}});
         await expect(bookingResponse.status).toBeOK;
+        await expect(bookingResponse).toHaveCount(>0);
+        await expect(bookingResponse).toMatchObject([]);
+        console.log(bookingResponse.body.json[0].message);
     }
-    })
+    });
