@@ -1,0 +1,5 @@
+{
+    "baseUrl": "https://st.myapp.com",
+    "apiUrl": "https://st-api.myapp.com",
+    "environment": "st"
+}

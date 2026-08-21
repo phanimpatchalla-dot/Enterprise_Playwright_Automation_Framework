@@ -1,0 +1,5 @@
+{
+    "baseUrl": "https://dv.myapp.com",
+    "apiUrl": "https://dv-api.myapp.com",
+    "environment": "dv"
+}

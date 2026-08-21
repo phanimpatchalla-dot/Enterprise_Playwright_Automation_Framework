@@ -1,0 +1,5 @@
+{
+    "baseUrl": "https://qa.myapp.com",
+    "apiUrl": "https://qa-api.myapp.com",
+    "environment": "qa"
+}

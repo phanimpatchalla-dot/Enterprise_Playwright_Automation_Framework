@@ -1,4 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
+import { resolve } from 'path';
+import config from './src/config/config';
 
 /**
  * Read environment variables from file.
@@ -26,12 +28,19 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: config.baseURL,
+    trace: "retain-on-failure",
 
+    screenshot: "only-on-failure",
+
+    video: "retain-on-failure",
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+   
   },
 
+  globalSetup: resolve("./global.setup"),
+
+  globalTeardown: resolve("./global.teardown"),
   /* Configure projects for major browsers */
   projects: [
     {
