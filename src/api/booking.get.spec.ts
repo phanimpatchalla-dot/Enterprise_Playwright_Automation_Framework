@@ -44,10 +44,10 @@ test.describe('restful broker tests', () =>
         console.log(bookings[0]);
 
         
-        const postBookingRequest = await request.post('/', { headers: {'Content-Type': 'application/json'}, data: bookingdetails } );
+        const postBookingRequest = await request.post('/booking', { headers: {'Content-Type': 'application/json'}, data: bookingdetails } );
         const postresponse = await postBookingRequest.json();
         const bookingId = postresponse.bookingId;
-        const getBookingRequest = await request.get('/${bookingId}');
+        const getBookingRequest = await request.get("/${bookingId}");
         const getResponse = await getBookingRequest.json();
         await expect(getResponse).toBeInstanceOf(Object);
         await expect(getResponse).toEqual(bookingdetails);

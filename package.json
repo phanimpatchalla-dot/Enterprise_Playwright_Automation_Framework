@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -14,12 +16,9 @@
     "@types/node": "^26.2.0"
   },
   "dependencies": {
+    "@faker-js/faker": "^10.6.0",
     "crypto-js": "^4.2.0",
     "dotenv": "^17.4.2",
     "typescript": "^7.0.2"
-  },
- 
-  "scripts": {
-    "test": "playwright test"
   }
 }
