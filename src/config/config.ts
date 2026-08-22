@@ -6,12 +6,12 @@ const environment =
     process.env.TEST_ENV || "qa";
 
 const filePath = path.resolve(
-    `config/${environment}.json`
+    `src/config/${environment}.json`
 );
 
-const config =
-    JSON.parse(
-        fs.readFileSync(filePath, "utf-8")
-    );
+const config = { baseURL: 'https://restful-booker.herokuapp.com/booking'}
+    // JSON.parse(
+    //     fs.readFileSync(filePath, "utf-8")
+    // );
 
 export default config;

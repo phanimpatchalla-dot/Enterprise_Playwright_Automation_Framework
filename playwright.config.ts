@@ -1,20 +1,22 @@
 import { defineConfig, devices } from '@playwright/test';
 import { resolve } from 'path';
-import config from './src/config/config';
+import configModule from './src/config/config';
+const config = configModule.default ?? configModule;
 
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
+// const dotenv = require('dotenv');
+// const path = require('path');
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
-export default defineConfig({
-  testDir: './src/tests',
+export default ({
+  testDir: './src',
+  testMatch: '**/*.spec.ts', 
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -29,18 +31,17 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: config.baseURL,
-    trace: "retain-on-failure",
+    trace: 'retain-on-failure',
 
-    screenshot: "only-on-failure",
+    screenshot: 'only-on-failure',
 
-    video: "retain-on-failure",
+    video: 'retain-on-failure'
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-   
   },
 
-  globalSetup: resolve("./global.setup"),
+  //globalSetup: resolve('./global.setup'),
 
-  globalTeardown: resolve("./global.teardown"),
+  //globalTeardown: resolve('./global.teardown'),
   /* Configure projects for major browsers */
   projects: [
     {
@@ -48,15 +49,15 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {

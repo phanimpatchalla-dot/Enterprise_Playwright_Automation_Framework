@@ -1,5 +1,5 @@
 {
-    "baseUrl": "https://qa.myapp.com",
-    "apiUrl": "https://qa-api.myapp.com",
+    "baseUrl": "https://restful-booker.herokuapp.com/booking",
+    "apiUrl": "https://restful-booker.herokuapp.com/booking",
     "environment": "qa"
 }

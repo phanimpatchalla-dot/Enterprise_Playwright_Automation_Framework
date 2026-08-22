@@ -34,6 +34,8 @@
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "strict": true,
     "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
